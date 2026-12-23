@@ -449,6 +449,12 @@
 			name: {
 				required: true
 			},
+			topic: {
+				required: true
+			},
+			subject: {
+				required: true
+			},
 			message: {
 				required: true
 			},
@@ -458,23 +464,41 @@
 			}
 		},
 		success: 'valid',
-		submitHandler: function() {
-			$.ajax({
-				url: 'mailer/feedback.php',
-				type: 'post',
-				dataType: 'json',
-				data: 'name='+ $("#cform").find('input[name="name"]').val() + '&email='+ $("#cform").find('input[name="email"]').val() + '&message=' + $("#cform").find('textarea[name="message"]').val(),
-				beforeSend: function() {
-				
-				},
-				complete: function() {
-				
-				},
-				success: function(data) {
-					$('#cform').fadeOut();
-					$('.alert-success').delay(1000).fadeIn();
-				}
+		submitHandler: function(form) {
+			var $form = $(form);
+			var $button = $form.find('button[type="submit"]');
+			var $error = $form.find('.alert-error');
+			var data = {};
+
+			$.each($form.serializeArray(), function(i, field) {
+				data[field.name] = field.value;
 			});
+			/* Put the topic in the email subject so messages can be sorted in the inbox */
+			data.subject = '[' + data.topic + '] ' + data.subject;
+
+			$error.hide().text('');
+			$button.prop('disabled', true);
+
+			$.ajax({
+				url: form.action,
+				type: 'post',
+				contentType: 'application/json',
+				dataType: 'json',
+				data: JSON.stringify(data)
+			}).done(function(response) {
+				if (!response.success) {
+					showError();
+					return;
+				}
+				$form.fadeOut(400, function() {
+					$form.siblings('.alert-success').fadeIn();
+				});
+			}).fail(showError);
+
+			function showError() {
+				$button.prop('disabled', false);
+				$error.text('Sorry, your message could not be sent. Please try again in a few minutes.').show();
+			}
 		}
 	});
 	

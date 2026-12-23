@@ -988,15 +988,49 @@
 						<p>	<img class="full-col-image" src="images/river.png" alt=""></p>
 						</div>
 						<div class="col">
-							<p>
-								For general inquiries or requests to schedule time for a meeting (video or in person): <a href="mailto:letschat@michaelyichao.com" target="_blank">letschat@michaelyichao.com.</a>
-							</p>
-							<p>
-								For new play commissions, script requests, teaching artist inquiries, music direction requests, and other theater related topics: <a href="mailto:theater@michaelyichao.com">theater@michaelyichao.com</a>.
-							</p>
-							<p>
-							For game dev related topics:  <a href="mailto:gamedev@michaelyichao.com">gamedev@michaelyichao.com</a>.
-							</p>
+							<!-- contact form: delivered by web3forms.com, access_key decides which inbox gets the messages -->
+							<div class="contact-form">
+								<form id="cform" action="https://api.web3forms.com/submit" method="post">
+									<input type="hidden" name="access_key" value="WEB3FORMS_ACCESS_KEY" />
+									<input type="hidden" name="from_name" value="michaelyichao.com contact form" />
+									<div class="group-val">
+										<label class="label" for="cform-name">Name <strong>*</strong></label>
+										<input type="text" id="cform-name" name="name" placeholder="Full Name" autocomplete="name" required />
+									</div>
+									<div class="group-val">
+										<label class="label" for="cform-email">Email <strong>*</strong></label>
+										<input type="email" id="cform-email" name="email" placeholder="example@domain.com" autocomplete="email" required />
+									</div>
+									<div class="group-val">
+										<label class="label" for="cform-topic">Topic <strong>*</strong></label>
+										<select id="cform-topic" name="topic" required>
+											<option value="">Choose a topic</option>
+											<option>Meeting Request</option>
+											<option>Game Dev</option>
+											<option>Writing</option>
+											<option>Theatre</option>
+										</select>
+									</div>
+									<div class="group-val">
+										<label class="label" for="cform-subject">Subject <strong>*</strong></label>
+										<input type="text" id="cform-subject" name="subject" placeholder="What is this about?" required />
+									</div>
+									<div class="group-val">
+										<label class="label" for="cform-message">Message <strong>*</strong></label>
+										<textarea id="cform-message" name="message" placeholder="Your message" required></textarea>
+									</div>
+									<div class="group-bts">
+										<button type="submit" class="btn">
+											<span class="animated-button"><span>Send Message</span></span>
+											<i class="icon fas fa-chevron-right"></i>
+										</button>
+									</div>
+									<p class="alert-error" role="alert"></p>
+								</form>
+								<div class="alert-success" role="status">
+									<p>Thanks, your message has been sent.</p>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
