@@ -2375,6 +2375,10 @@
 	font-weight: 800;
 }
 
+.press-item + .press-group {
+	margin-top: 50px;
+}
+
 .press-item {
 	margin-bottom: 30px;
 }
