@@ -2367,6 +2367,42 @@
 
 }
 
+/* - Press */
+.press-group {
+	margin: 0 0 25px 0;
+	font-size: 18px;
+	color: #FFF;
+	font-weight: 800;
+}
+
+.press-item {
+	margin-bottom: 30px;
+}
+
+.press-item .source {
+	margin-bottom: 5px;
+	font-size: 11px;
+	color: #68e0cf;
+	font-weight: 600;
+}
+
+.press-item .name {
+	font-size: 15px;
+	line-height: 1.4;
+	color: #FFF;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.press-item .name:hover,
+.press-item .name:focus {
+	color: #68e0cf;
+}
+
+.press-item p {
+	margin: 5px 0 0 0;
+}
+
 /* - Portfolio */
 .section.works .filters input {
 	display: none;
